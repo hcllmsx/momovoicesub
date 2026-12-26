@@ -3462,6 +3462,7 @@ async function savePresetFromPanel(prefix) {
 
   state.settings.presets = state.presets;
   state.settings.defaultPresetId = state.defaultPresetId;
+  state.settings.defaultVoice = newPreset.voice;
 
   setBusy(true);
   try {
@@ -3469,6 +3470,8 @@ async function savePresetFromPanel(prefix) {
     renderPresetsGrid();
     updatePresetDropdowns();
     $(`${prefix}PresetSelect`).value = newPreset.id;
+    // 直接赋 select.value 不会触发 change；显式应用，保证面板状态与选择器一致。
+    applyPresetToPanel(prefix, newPreset.id);
     showToast(`已存为"${presetName}"，可去设置页重命名。`, 'ok');
   } catch (error) {
     setResult(`${prefix}Result`, friendlyErrorMessage(error), 'error');

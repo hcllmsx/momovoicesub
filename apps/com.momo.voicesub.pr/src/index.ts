@@ -2441,6 +2441,8 @@ function savePreset(prefix: "subtitle" | "manual") {
     // 自动选中新保存的预设（sp-picker.value 为只读，需用 setPickerValue）
     const dropdown = $(`${prefix}PresetDropdown`);
     if (dropdown) setPickerValue(dropdown, newPreset.id);
+    // 设置选择器的选中项不会触发 change；显式应用，避免菜单显示新预设但面板仍是旧预设。
+    applyPreset(newPreset.id, prefix);
   }).catch(e => {
     console.error("[Momo] 保存预设失败:", e);
     showToast("保存预设失败", "error");
